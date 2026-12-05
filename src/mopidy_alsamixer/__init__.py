@@ -1,7 +1,7 @@
 import pathlib
 from importlib.metadata import version
 
-from mopidy import config, ext
+from mopidy import config, exceptions, ext
 from mopidy.config import ConfigSchema
 
 __version__ = version("mopidy-alsamixer")
@@ -24,6 +24,13 @@ class Extension(ext.Extension):
         schema["max_volume"] = config.Integer(minimum=0, maximum=100)
         schema["volume_scale"] = config.String(choices=("linear", "cubic", "log"))
         return schema
+
+    def validate_environment(self) -> None:
+        try:
+            import alsaaudio  # noqa: F401, PLC0415
+        except ImportError as exc:
+            msg = "pyalsaaudio library not found"
+            raise exceptions.ExtensionError(msg) from exc
 
     def setup(self, registry: ext.Registry) -> None:
         from mopidy_alsamixer.mixer import AlsaMixer  # noqa: PLC0415
