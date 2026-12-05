@@ -15,7 +15,7 @@ classifiers = [
 dynamic = ["version"]
 dependencies = [
     "mopidy >= 4.0.0",
-    "pyalsaaudio >= 0.10",
+    "pyalsaaudio >= 0.10; sys_platform == 'linux'",
     "pygobject >= 3.50",
     "pykka >= 4.1",
 ]
