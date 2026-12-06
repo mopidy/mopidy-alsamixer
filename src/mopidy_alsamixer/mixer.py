@@ -22,7 +22,6 @@ logger = logging.getLogger(__name__)
 class AlsaMixer(pykka.ThreadingActor, mixer.Mixer):
     name = "alsamixer"
 
-    @override
     def __init__(self, config: dict) -> None:
         super().__init__(config)
         self.config = config
