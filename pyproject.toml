@@ -105,6 +105,7 @@ ignore = [
 
 [tool.ty.environment]
 extra-paths = ["stubs"]
+python-platform = "linux"
 
 
 [tool.tox]
