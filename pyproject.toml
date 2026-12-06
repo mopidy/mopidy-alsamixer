@@ -66,6 +66,7 @@ filterwarnings = [
 
 [tool.ruff]
 target-version = "py313"
+extend-exclude = ["stubs"]
 
 [tool.ruff.lint]
 select = ["ALL"]
@@ -100,6 +101,10 @@ ignore = [
 
 [tool.setuptools_scm]
 # This section, even if empty, must be present for setuptools_scm to work
+
+
+[tool.ty.environment]
+extra-paths = ["stubs"]
 
 
 [tool.tox]
