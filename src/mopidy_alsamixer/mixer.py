@@ -11,7 +11,7 @@ import pykka
 from mopidy.types import Percentage
 
 gi.require_version("GstAudio", "1.0")
-from gi.repository import GstAudio  # noqa: E402, I001  # pyright: ignore[reportAttributeAccessIssue]
+from gi.repository import GstAudio  # noqa: E402, I001
 
 from mopidy import exceptions, mixer  # noqa: E402
 
