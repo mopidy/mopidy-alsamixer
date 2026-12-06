@@ -11,7 +11,7 @@ import pykka
 from mopidy.types import Percentage
 
 gi.require_version("GstAudio", "1.0")
-from gi.repository import GstAudio  # noqa: E402, I001  # pyright: ignore[reportAttributeAccessIssue]
+from gi.repository import GstAudio  # noqa: E402, I001
 
 from mopidy import exceptions, mixer  # noqa: E402
 
@@ -22,7 +22,6 @@ logger = logging.getLogger(__name__)
 class AlsaMixer(pykka.ThreadingActor, mixer.Mixer):
     name = "alsamixer"
 
-    @override
     def __init__(self, config: dict) -> None:
         super().__init__(config)
         self.config = config
@@ -100,7 +99,7 @@ class AlsaMixer(pykka.ThreadingActor, mixer.Mixer):
         self._mixer.setvolume(self.volume_to_mixer_volume(volume))
         return True
 
-    def mixer_volume_to_volume(self, mixer_volume: Percentage) -> Percentage:
+    def mixer_volume_to_volume(self, mixer_volume: int) -> Percentage:
         match self.volume_scale:
             case "cubic":
                 return Percentage(
@@ -129,21 +128,19 @@ class AlsaMixer(pykka.ThreadingActor, mixer.Mixer):
                     )
                 )
 
-    def volume_to_mixer_volume(self, volume: Percentage) -> Percentage:
+    def volume_to_mixer_volume(self, volume: Percentage) -> int:
         mixer_volume = int(
             self.min_volume + volume * (self.max_volume - self.min_volume) / 100.0
         )
         match self.volume_scale:
             case "cubic":
-                return Percentage(
-                    int(
-                        GstAudio.StreamVolume.convert_volume(
-                            GstAudio.StreamVolumeFormat.LINEAR,
-                            GstAudio.StreamVolumeFormat.CUBIC,
-                            mixer_volume / 100.0,
-                        )
-                        * 100.0
+                return int(
+                    GstAudio.StreamVolume.convert_volume(
+                        GstAudio.StreamVolumeFormat.LINEAR,
+                        GstAudio.StreamVolumeFormat.CUBIC,
+                        mixer_volume / 100.0,
                     )
+                    * 100.0
                 )
             case "log":
                 # Uses our own formula rather than GstAudio.StreamVolume.
@@ -151,9 +148,9 @@ class AlsaMixer(pykka.ThreadingActor, mixer.Mixer):
                 # GstAudio.StreamVolumeFormat.DB, mixer_volume / 100.0)
                 # as the result is a DB value, which we can't work with as
                 # self._mixer wants a percentage.
-                return Percentage(int(50 * math.log10(mixer_volume)))
+                return int(50 * math.log10(mixer_volume))
             case "linear":
-                return Percentage(mixer_volume)
+                return mixer_volume
 
     @override
     def get_mute(self) -> bool | None:
