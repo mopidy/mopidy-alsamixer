@@ -140,6 +140,6 @@ build and publish the release to
 
 ## Credits
 
-- Original author: [Stein Magnus Jodal](https://github.com/mopidy)
+- Original author: [Stein Magnus Jodal](https://github.com/jodal)
 - Current maintainer: [Mopidy core developers](https://docs.mopidy.com/latest/about/maintainers/)
 - [Contributors](https://github.com/mopidy/mopidy-alsamixer/graphs/contributors)
